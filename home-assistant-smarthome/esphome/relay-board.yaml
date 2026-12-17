@@ -1,0 +1,51 @@
+# Board relay 4 kênh bật/tắt đèn, quạt, thiết bị điện (ESP32 + module relay)
+# LƯU Ý: phần tải là ĐIỆN LƯỚI 220VAC — xem cảnh báo an toàn trong README.
+
+esphome:
+  name: board-relay
+  friendly_name: Board relay
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+switch:
+  - platform: gpio
+    name: "Đèn phòng khách"
+    id: relay_1
+    pin:
+      number: GPIO16
+      inverted: true     # phần lớn module relay là active-low; bỏ dòng này nếu relay của bạn active-high
+  - platform: gpio
+    name: "Quạt"
+    id: relay_2
+    pin:
+      number: GPIO17
+      inverted: true
+  - platform: gpio
+    name: "Ổ cắm 3"
+    id: relay_3
+    pin:
+      number: GPIO18
+      inverted: true
+  - platform: gpio
+    name: "Ổ cắm 4"
+    id: relay_4
+    pin:
+      number: GPIO19
+      inverted: true

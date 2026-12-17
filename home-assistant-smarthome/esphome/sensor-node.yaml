@@ -1,0 +1,35 @@
+# Node cảm biến nhiệt độ / độ ẩm (ESP32 + DHT22)
+# Nạp qua add-on ESPHome của Home Assistant. Đổi chân GPIO theo board thật.
+
+esphome:
+  name: node-cam-bien
+  friendly_name: Node cảm biến
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key      # ESPHome tự sinh khi tạo thiết bị
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+sensor:
+  - platform: dht
+    model: DHT22              # đổi thành AHT20/BME280 nếu dùng cảm biến I2C
+    pin: GPIO4
+    temperature:
+      name: "Nhiệt độ phòng"
+    humidity:
+      name: "Độ ẩm phòng"
+    update_interval: 30s

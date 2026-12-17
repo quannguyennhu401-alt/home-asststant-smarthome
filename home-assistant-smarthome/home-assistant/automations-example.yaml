@@ -1,0 +1,35 @@
+# Automation mẫu cho Home Assistant
+# Dán vào automations.yaml, hoặc tạo lại bằng giao diện Settings > Automations.
+# Đổi entity_id cho khớp tên thiết bị thật của bạn.
+
+- alias: "Bật quạt khi phòng nóng"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.nhiet_do_phong
+      above: 30
+  action:
+    - service: switch.turn_on
+      target:
+        entity_id: switch.quat
+
+- alias: "Tắt quạt khi phòng mát"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.nhiet_do_phong
+      below: 27
+  action:
+    - service: switch.turn_off
+      target:
+        entity_id: switch.quat
+
+- alias: "Tắt hết đèn lúc 23:00"
+  trigger:
+    - platform: time
+      at: "23:00:00"
+  action:
+    - service: switch.turn_off
+      target:
+        entity_id:
+          - switch.den_phong_khach
+          - switch.den_1
+          - switch.den_2
